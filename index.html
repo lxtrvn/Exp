@@ -9,7 +9,24 @@
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 m-0 p-0 font-sans">
-  <div id="root"></div>
+  <div id="root"><body>
+  <div id="boot-probe" style="position:fixed;bottom:12px;left:12px;z-index:2147483647;padding:6px 10px;background:#1e293b;color:#f8fafc;font:12px monospace;border:1px solid #64748b;border-radius:4px;">
+    HTML loaded: waiting for scripts...
+  </div>
+  <script>
+    (function () {
+      var probe = document.getElementById('boot-probe');
+      if (probe) {
+        probe.textContent = 'Inline JS ran at ' + location.href;
+      }
+      window.addEventListener('error', function (e) {
+        if (probe) {
+          probe.style.borderColor = '#f87171';
+          probe.textContent = 'ERR: ' + (e.message || 'unknown') + ' @ ' + (e.filename || '') + ':' + (e.lineno || 0);
+        }
+      });
+    })();
+  </script></div>
   <script>if(!location.hash){location.replace('#/');}</script>
 </body>
 </html>
