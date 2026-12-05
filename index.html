@@ -34,8 +34,8 @@
 
         async function boot() {
           try {
-            var res = await fetch('./src/App.jsx', { cache: 'no-store' });
-            if (!res.ok) throw new Error('Failed to fetch ./src/App.jsx (' + res.status + ')');
+            var res = await fetch('./src/app.jsx', { cache: 'no-store' });
+            if (!res.ok) throw new Error('Failed to fetch ./src/app.jsx (' + res.status + ')');
             var jsx = await res.text();
 
             // Rewrite React & default export so Babel Standalone runs cleanly in browser
@@ -52,7 +52,7 @@
 
             var AppComponent = window.__ExportedApp || window.App;
             if (!AppComponent) {
-              throw new Error('No default App component exported from ./src/App.jsx');
+              throw new Error('No default App component exported from ./src/app.jsx');
             }
             ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(AppComponent));
           } catch (err) {
