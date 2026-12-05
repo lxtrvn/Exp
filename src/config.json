@@ -2,7 +2,7 @@
   "name": "procedural-generation-sandbox",
   "version": "1.0.0",
   "activeMethod": "voronoi",
-  "exportedAt": "2026-12-05T09:10:05.172Z",
+  "exportedAt": "2026-12-05T09:21:05.876Z",
   "settings": {
     "fbm": {
       "scale": 2.5,
