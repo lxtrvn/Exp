@@ -1,0 +1,52 @@
+{
+  "name": "procedural-generation-sandbox",
+  "version": "1.0.0",
+  "activeMethod": "voronoi",
+  "exportedAt": "2026-12-05T09:10:05.172Z",
+  "settings": {
+    "fbm": {
+      "scale": 2.5,
+      "octaves": 4,
+      "roughness": 0.8,
+      "colorMap": 0
+    },
+    "voronoi": {
+      "scale": 5.5,
+      "metric": 0,
+      "jitter": 0.5,
+      "borders": false
+    },
+    "reaction": {
+      "feed": 0.014,
+      "kill": 0.032,
+      "zoom": 1.5
+    },
+    "lSystem": {
+      "iterations": 3,
+      "angle": 17,
+      "preset": "bush"
+    },
+    "terrain": {
+      "scale": 1.1,
+      "freq": 0.4,
+      "octaves": 4,
+      "wireframe": false,
+      "erosion": 0.85
+    },
+    "marching": {
+      "iso": 2,
+      "grid": 10
+    },
+    "maze": {
+      "cols": 23,
+      "rows": 15,
+      "speed": 20
+    },
+    "wfc": {
+      "set": "roads",
+      "shuffle": 8,
+      "grid": 8,
+      "speed": 4
+    }
+  }
+}
