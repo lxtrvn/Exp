@@ -2,7 +2,7 @@
   "name": "procedural-generation-sandbox",
   "version": "1.0.0",
   "activeMethod": "lsystem",
-  "exportedAt": "2026-12-05T10:03:34.636Z",
+  "exportedAt": "2026-12-05T10:05:21.571Z",
   "settings": {
     "fbm": {
       "scale": 2.5,
