@@ -1550,7 +1550,7 @@ function refreshSelections() {
       entry.description = description;
       updates.push({ selector: previous, element: description });
     } catch (err) {
-      console.warn('app: describing a picked element failed', err);
+      console.warn('App: describing a picked element failed', err);
     }
   }
   if (updates.length === 0) return;
@@ -1738,7 +1738,7 @@ const sceneFiberRoots = new Set();
 function installReactCommitHook() {
   const hook = window.__REACT_DEVTOOLS_GLOBAL_HOOK__;
   if (!hook) {
-    console.warn('app: no React devtools hook in the preview; stale edit sessions and preview desync go unnoticed');
+    console.warn('App: no React devtools hook in the preview; stale edit sessions and preview desync go unnoticed');
     return;
   }
   const prior = hook.onCommitFiberRoot;
@@ -1770,7 +1770,7 @@ function installReactCommitHook() {
       resetAnchoredRefs();
       notePlaygroundCommit(root);
     } catch (e) {
-      console.warn('app: the preview commit hook threw', e);
+      console.warn('App: the preview commit hook threw', e);
     }
     if (typeof prior === 'function') return prior.apply(this, arguments);
   };
@@ -1779,7 +1779,7 @@ function installReactCommitHook() {
     try {
       noteDeletedHost(fiber);
     } catch (e) {
-      console.warn('app: the preview unmount hook threw', e);
+      console.warn('App: the preview unmount hook threw', e);
     }
     if (typeof priorUnmount === 'function') return priorUnmount.apply(this, arguments);
   };
@@ -2735,7 +2735,7 @@ const sceneNodeToProxy = new WeakMap();
 function ensureSceneProxyHost() {
   if (sceneProxyHost && sceneProxyHost.isConnected) return sceneProxyHost;
   sceneProxyHost = document.createElement('div');
-  sceneProxyHost.setAttribute('data-app-scene-proxies', '');
+  sceneProxyHost.setAttribute('data-App-scene-proxies', '');
   sceneProxyHost.style.cssText = 'display:none !important;pointer-events:none !important;';
   document.body.appendChild(sceneProxyHost);
   return sceneProxyHost;
@@ -2887,7 +2887,7 @@ function getOrCreateSceneProxy(hitNode, spec) {
   const host = ensureSceneProxyHost();
   const proxyEl = document.createElement('div');
   sceneProxySeq += 1;
-  proxyEl.id = 'app-scene-' + sceneProxySeq;
+  proxyEl.id = 'App-scene-' + sceneProxySeq;
 
   const syncPuttysrc = () => {
     const src = readPuttysrc();
